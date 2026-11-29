@@ -1,7 +1,7 @@
 name: test
 variables:
   - name: userUrl
-    value: https://e056-156-203-217-196.ngrok-free.app/api/v1/user
+    value: https://a96d-156-203-179-51.ngrok-free.app/api/v1/user
     description: ""
   - name: driverUrl
     value: https://e056-156-203-217-196.ngrok-free.app/api/v1/driver
