@@ -18,9 +18,8 @@ http:
     data: |-
       {
         "phone_code": "+20",
-        "phone": "1000000000"
+        "phone": "1000000004"
       }
-  auth: none
 
 settings:
   encodeUrl: true
@@ -29,5 +28,4 @@ settings:
   maxRedirects: 5
   forwardAuthorizationHeader: true
 
-docs: |-
-  Send a one-time code to the driver's phone. Local/testing returns the fixed OTP in the response.
+docs: Send a one-time code to the driver's phone. Local/testing returns the fixed OTP in the response.

@@ -106,7 +106,7 @@ examples:
               "suggested_price": "43.32",
               "discount": null,
               "app_fee": null,
-              "final_price": "157.50"
+              "driver_price": "157.50"
             }
           }
 docs: |-

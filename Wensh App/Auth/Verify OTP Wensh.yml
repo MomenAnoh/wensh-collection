@@ -18,10 +18,9 @@ http:
     data: |-
       {
         "phone_code": "+20",
-        "phone": "1000000000",
+        "phone": "1000000004",
         "code": "123456"
       }
-  auth: none
 
 runtime:
   actions:
@@ -49,5 +48,4 @@ settings:
   maxRedirects: 5
   forwardAuthorizationHeader: true
 
-docs: |-
-  Existing drivers receive an access token here. New phone numbers return registration_required=true and a registration_token; use that token in Register Wensh instead of entering the phone number again.
+docs: Existing drivers receive an access token here. New phone numbers return registration_required=true and a registration_token; use that token in Register Wensh instead of entering the phone number again.

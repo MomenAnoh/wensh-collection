@@ -1,0 +1,66 @@
+info:
+  name: Pay Offer
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{userUrl}}/order/offers/22/pay"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Accept-Language
+      value: "{{locale}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+examples:
+  - name: example
+    request:
+      url: "{{userUrl}}/order/offers/22/pay"
+      method: POST
+      headers:
+        - name: Accept
+          value: application/json
+        - name: Accept-Language
+          value: en
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: content-type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": "Offer paid successfully.",
+            "data": {
+              "offer_id": 22,
+              "order_id": 7,
+              "offer_status": "accepted",
+              "order_status": "accepted",
+              "price": "150.00",
+              "fees": "5.00",
+              "driver_price": "157.50",
+              "payment_methods": "online"
+            }
+          }
+
+docs: |-
+  Pay an accepted offer that is waiting for payment. Requires the user bearer token.
+
+  Path parameter:
+  - `offer` (integer, required): the offer ID.
+
+  Rules:
+  - The offer's order must belong to the authenticated user, otherwise HTTP 404.
+  - Both the offer and the order must be `pending_for_payed`, otherwise HTTP 422.
+
+  Result: the offer and the order become `accepted`, and the Wensh receives an `offer_accepted` event.

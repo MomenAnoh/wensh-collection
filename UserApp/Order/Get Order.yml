@@ -70,7 +70,7 @@ examples:
               "suggested_price": "0.00",
               "discount": "0.00",
               "app_fee": "0.00",
-              "final_price": "150.00",
+              "driver_price": "150.00",
               "offers": [
                 {
                   "id": 7,
@@ -78,7 +78,7 @@ examples:
                   "made_from": "user",
                   "price": "150.00",
                   "fees": "0.00",
-                  "total_price": "150.00",
+                  "driver_price": "150.00",
                   "status": "pending_for_payed",
                   "user_id": 4,
                   "wensh_id": null,

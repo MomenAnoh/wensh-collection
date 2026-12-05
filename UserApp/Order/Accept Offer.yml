@@ -1,0 +1,69 @@
+info:
+  name: Accept Offer
+  type: http
+  seq: 6
+
+http:
+  method: PATCH
+  url: "{{userUrl}}/order/offers/22/accept"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Accept-Language
+      value: "{{locale}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+examples:
+  - name: online order (waiting for payment)
+    request:
+      url: "{{userUrl}}/order/offers/22/accept"
+      method: PATCH
+      headers:
+        - name: Accept
+          value: application/json
+        - name: Accept-Language
+          value: en
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: content-type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": "Offer accepted. Waiting for payment.",
+            "data": {
+              "offer_id": 22,
+              "order_id": 7,
+              "offer_status": "pending_for_payed",
+              "order_status": "pending_for_payed",
+              "price": "150.00",
+              "fees": "5.00",
+              "driver_price": "157.50",
+              "payment_methods": "online"
+            }
+          }
+
+docs: |-
+  Accept a Wensh's offer on one of the authenticated user's orders. Requires the user bearer token.
+
+  Path parameter:
+  - `offer` (integer, required): the offer ID.
+
+  Rules:
+  - The offer's order must belong to the authenticated user, otherwise HTTP 404.
+  - The offer must be made by a Wensh (not by the user), and both the offer and the order must be `pending`, otherwise HTTP 422.
+
+  Result:
+  - Cash order: offer and order become `accepted`.
+  - Any other payment method: offer and order become `pending_for_payed`; call **Pay Offer** next.
+  - The order's other pending offers become `rejected`, and the Wensh receives an `offer_accepted` event.

@@ -21,3 +21,13 @@ settings:
   followRedirects: true
   maxRedirects: 5
   forwardAuthorizationHeader: true
+
+docs: |-
+  Accept a user's offer. Requires an approved Wensh bearer token.
+
+  Rules: the offer must be made by the user, both the offer and the order must be `pending`, and the offer must be open or assigned to this Wensh, otherwise HTTP 422.
+
+  Result:
+  - Cash order: offer and order become `accepted`.
+  - Any other payment method: offer and order become `pending_for_payed` until the user pays.
+  - Response fields: `offer_id`, `order_id`, `offer_status`, `order_status`, `price`, `fees`, `driver_price`, `payment_methods`.
