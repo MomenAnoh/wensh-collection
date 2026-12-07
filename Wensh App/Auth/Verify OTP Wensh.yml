@@ -18,7 +18,7 @@ http:
     data: |-
       {
         "phone_code": "+20",
-        "phone": "1000000004",
+        "phone": "1000000009",
         "code": "123456"
       }
 
@@ -27,18 +27,10 @@ runtime:
     - type: set-variable
       phase: after-response
       selector:
-        expression: res.body?.data?.access_token || ""
+        expression: res.body?.data?.access_token || driver_token
         method: jsonq
       variable:
         name: driver_token
-        scope: runtime
-    - type: set-variable
-      phase: after-response
-      selector:
-        expression: res.body?.data?.registration_token || ""
-        method: jsonq
-      variable:
-        name: wensh_registration_token
         scope: runtime
 
 settings:

@@ -17,7 +17,7 @@ http:
     type: json
     data: |-
       {
-        "order_id": 22,
+        "order_id": 16,
         "price": 120
       }
   auth:

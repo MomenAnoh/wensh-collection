@@ -5,7 +5,7 @@ info:
 
 http:
   method: PATCH
-  url: "{{driverUrl}}/offers/22/accept"
+  url: "{{driverUrl}}/offers/16/accept"
   headers:
     - name: Accept
       value: application/json

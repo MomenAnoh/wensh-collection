@@ -18,49 +18,41 @@ http:
         type: text
         value: "{{wensh_registration_token}}"
         description: Token returned by Verify OTP Wensh; it identifies the verified phone.
+        disabled: true
       - name: full_name
         type: text
-        value: "Test Driver"
+        value: Test Driver
       - name: email
         type: text
-        value: "driver@example.com"
+        value: drivdeddr@example.com
       - name: photo
         type: file
         value:
-          - "./files/driver-photo.jpg"
-        contentType: image/jpeg
+          - /home/momenanoh/Pictures/Screenshots/Screenshot from 2026-11-24 15-13-35.png
+        contentType: image/png
         description: Select a JPG or PNG profile photo up to 5 MB.
       - name: license_image
         type: file
         value:
-          - "./files/driver-license.jpg"
-        contentType: image/jpeg
+          - /home/momenanoh/Pictures/Screenshots/Screenshot from 2026-12-02 11-42-30.png
+        contentType: image/png
         description: Select a JPG, PNG, or PDF license image up to 5 MB.
       - name: truck_plate_number
         type: text
-        value: "ABC-1234"
+        value: ABC-1236
       - name: truck_image
         type: file
         value:
-          - "./files/winch.jpg"
-        contentType: image/jpeg
+          - /home/momenanoh/Pictures/Screenshots/Screenshot from 2026-11-29 20-56-17.png
+        contentType: image/png
         description: Select a JPG or PNG winch photo up to 5 MB.
       - name: coverage_radius_km
         type: text
         value: "400"
         description: Maximum 400 km.
-  auth: none
-
-runtime:
-  actions:
-    - type: set-variable
-      phase: after-response
-      selector:
-        expression: res.body?.data?.access_token || ""
-        method: jsonq
-      variable:
-        name: driver_token
-        scope: runtime
+  auth:
+    type: bearer
+    token: "{{driver_token}}"
 
 settings:
   encodeUrl: true
@@ -71,5 +63,5 @@ settings:
 
 docs: |-
   Submit the registration_token returned by Verify OTP Wensh and the registration details as multipart form-data. The verified phone number is read from the token; do not enter it again. The token expires with the OTP verification (5 minutes) and can only be used once.
-  
+
   Replace each sample file path with a real local JPG, PNG, or PDF file. New accounts are created pending admin review.
