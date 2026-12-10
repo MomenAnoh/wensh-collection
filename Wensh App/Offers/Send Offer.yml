@@ -30,3 +30,15 @@ settings:
   followRedirects: true
   maxRedirects: 5
   forwardAuthorizationHeader: true
+
+docs: |-
+  Send a price to the order's user. Requires the driver bearer token.
+
+  Request body (JSON):
+  - `order_id` (integer, required): the order ID.
+  - `price` (number, required): the price, greater than zero.
+
+  Used both for the first offer on an order and to reply in the negotiation with the user. The user's negotiation with this Wensh works like a thread: the new price replaces this Wensh's previous open price and the user's last counter to this Wensh, which become `rejected`. The order's opening offer to all Wenshes and other Wenshes' offers are not touched.
+
+  Returns the created offer (HTTP 201). HTTP 422 if the order is not `pending`.
+

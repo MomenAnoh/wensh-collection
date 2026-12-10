@@ -1,0 +1,103 @@
+info:
+  name: Get Order Offers
+  type: http
+  seq: 8
+
+http:
+  method: GET
+  url: "{{userUrl}}/orders/{{orderId}}/offers?page=1&per_page=15"
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: per_page
+      value: "15"
+      type: query
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Accept-Language
+      value: "{{locale}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+examples:
+  - name: example
+    request:
+      url: "{{userUrl}}/orders/{{orderId}}/offers?page=1&per_page=15"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json
+        - name: Accept-Language
+          value: ar
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: content-type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": "تم تحميل عروض الونش بنجاح.",
+            "data": {
+              "data": [
+                {
+                  "id": 18,
+                  "price": 480,
+                  "price_difference": 30,
+                  "wensh": {
+                    "id": 1,
+                    "name": "أحمد حسن",
+                    "photo_url": "http://127.0.0.1:8000/storage/wenshes/profiles/photo.png",
+                    "plate_number": "ر ع ب 7310"
+                  },
+                  "distance_km": 2.4,
+                  "arrival_minutes": 5
+                }
+              ],
+              "links": {
+                "first": "http://127.0.0.1:8000/api/v1/user/orders/17/offers?per_page=15&page=1",
+                "last": "http://127.0.0.1:8000/api/v1/user/orders/17/offers?per_page=15&page=1",
+                "prev": null,
+                "next": null
+              },
+              "meta": {
+                "current_page": 1,
+                "from": 1,
+                "last_page": 1,
+                "path": "http://127.0.0.1:8000/api/v1/user/orders/17/offers",
+                "per_page": 15,
+                "to": 1,
+                "total": 1
+              }
+            }
+          }
+
+docs: |-
+  List the offers that Wenshes (drivers) made on one of the authenticated user's orders, shaped for the offer card. Requires the user bearer token.
+
+  Only open (`pending`) Wensh offers are returned, so each Wensh appears once with their latest price. The user's own offers (`made_from = user`) are not returned. Newest first, paginated (`data.data`, `data.links`, `data.meta`).
+
+  Path parameter:
+  - `orderId` (integer, required): set the collection `orderId` variable to the order's ID.
+
+  Query parameters:
+  - `page` (integer, optional, default 1).
+  - `per_page` (integer, optional, 1-50, default 15).
+
+  Fields:
+  - `price`: the price the Wensh offered.
+  - `price_difference`: offer price minus the order's price (positive = higher than the user's price, e.g. "+30").
+  - `distance_km`: distance from the Wensh's current location to the pickup point (`null` if the Wensh has no location).
+  - `arrival_minutes`: estimated at an average 30 km/h (`null` if the Wensh has no location).
+
+  Returns HTTP 404 if the order does not exist or does not belong to the authenticated user.

@@ -17,8 +17,8 @@ http:
     type: json
     data: |-
       {
-        "order_id": "22",
-        "price": 140
+        "offer_id": 18,
+        "price": 470
       }
   auth: inherit
 
@@ -28,11 +28,77 @@ settings:
   followRedirects: true
   maxRedirects: 5
   forwardAuthorizationHeader: true
+
+examples:
+  - name: example
+    request:
+      url: "{{userUrl}}/order/offers"
+      method: POST
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Accept
+          value: application/json
+        - name: Accept-Language
+          value: "{{locale}}"
+      body:
+        type: json
+        data: |-
+          {
+            "offer_id": 18,
+            "price": 470
+          }
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: access-control-allow-origin
+          value: "*"
+        - name: cache-control
+          value: no-cache, private
+        - name: content-type
+          value: application/json
+        - name: date
+          value: Mon, 07 Dec 2026 14:29:28 GMT
+        - name: host
+          value: a9cc-156-203-233-143.ngrok-free.app
+        - name: ngrok-agent-ips
+          value: 156.203.233.143
+        - name: x-powered-by
+          value: PHP/8.4.19
+        - name: x-robots-tag
+          value: noindex, nofollow
+        - name: transfer-encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+            "message": "Counter offer sent to the driver successfully.",
+            "data": {
+              "id": 26,
+              "order_id": 17,
+              "type": "normal",
+              "schedule_day": null,
+              "schedule_time": null,
+              "made_from": "user",
+              "price": "470.00",
+              "fees": "10.00",
+              "driver_price": "517.00",
+              "status": "pending",
+              "user_id": 2,
+              "wensh_id": 1,
+              "created_at": "2026-12-07 14:29:27"
+            }
+          }
+
 docs: |-
-  Send a counter offer on one of the authenticated user's pending orders. Returns the created offer (HTTP 201); invalid order/offer state returns HTTP 422.
-  
+  Reply to one Wensh's offer with a new price (the negotiation screen). Only the Wensh who made that offer receives it, as a `receive_offer` event in room `wensh_{id}`. Requires the user bearer token.
+
   Request body (JSON):
-  - `order_id` (integer, required): the user's order ID.
-  - `price` (number, required): counter-offer price greater than zero.
-  
-  Requires the user bearer token and an order with an available driver offer.
+  - `offer_id` (integer, required): the Wensh offer the user is negotiating on (`made_from = wensh`, status `pending`).
+  - `price` (number, required): the new price, greater than zero.
+
+  The negotiation between the user and that Wensh on the order works like a thread: the new price replaces the previous open price, which becomes `rejected`. Other Wenshes' offers are not touched.
+
+  Returns the created offer (HTTP 201). HTTP 404 if the offer's order does not belong to the user; HTTP 422 if the offer is not a pending Wensh offer or the order is not `pending`.
