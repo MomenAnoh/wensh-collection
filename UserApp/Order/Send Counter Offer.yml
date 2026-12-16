@@ -17,8 +17,8 @@ http:
     type: json
     data: |-
       {
-        "offer_id": 18,
-        "price": 470
+        "offer_id": 37,
+        "price": 150
       }
   auth: inherit
 

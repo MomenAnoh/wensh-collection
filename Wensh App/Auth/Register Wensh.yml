@@ -24,7 +24,7 @@ http:
         value: Test Driver
       - name: email
         type: text
-        value: drivdeddr@example.com
+        value: drivdehddr@example.com
       - name: photo
         type: file
         value:

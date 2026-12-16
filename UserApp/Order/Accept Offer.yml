@@ -5,7 +5,7 @@ info:
 
 http:
   method: PATCH
-  url: "{{userUrl}}/order/offers/22/accept"
+  url: "{{userUrl}}/order/offers/40/accept"
   headers:
     - name: Accept
       value: application/json
