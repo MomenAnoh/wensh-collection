@@ -1,0 +1,66 @@
+info:
+  name: Get Countries
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{driverUrl}}/countries"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Accept-Language
+      value: "{{locale}}"
+  auth: none
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+examples:
+  - name: example
+    request:
+      url: "{{driverUrl}}/countries"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json
+        - name: Accept-Language
+          value: en
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: content-type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": "Countries loaded successfully.",
+            "data": [
+              {
+                "id": 1,
+                "name": "Egypt",
+                "phone_code": "+20",
+                "logo": "http://127.0.0.1:8000/storage/countries/eg.png"
+              },
+              {
+                "id": 2,
+                "name": "Saudi Arabia",
+                "phone_code": "+966",
+                "logo": "http://127.0.0.1:8000/storage/countries/sa.png"
+              }
+            ]
+          }
+docs: |-
+  Return the active countries, managed from the admin dashboard, in the selected language. Use it to build the country picker on the login screen.
+
+  No request body, pagination or authentication. Each item contains:
+  - `id` (integer)
+  - `name` (string): localized by `Accept-Language` (`ar` or `en`).
+  - `phone_code` (string): the calling code, for example `+20`. Send this as `phone_code` to Send OTP / Verify OTP.
+  - `logo` (string|null): full URL of the country logo.

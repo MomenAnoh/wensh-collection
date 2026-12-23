@@ -17,7 +17,8 @@ http:
     type: json
     data: |-
       {
-        "phone": "+201000000000"
+        "phone_code": "+20",
+        "phone": "1000000000"
       }
   auth: inherit
 
@@ -44,7 +45,8 @@ examples:
         type: json
         data: |-
           {
-            "phone": "+201000000000"
+            "phone_code": "+20",
+            "phone": "1000000000"
           }
     response:
       status: 200
@@ -87,6 +89,7 @@ docs: |-
   Send a one-time verification code to the user's phone.
   
   Request body (JSON):
-  - `phone` (string, required): phone number with country code in E.164 format, for example `+201000000000` (a `+` followed by 8–15 digits).
+  - `phone_code` (string, required): the country calling code, for example `+20`. Must be the `phone_code` of an active country from `GET /countries`.
+  - `phone` (string, required): the national phone number without the country code, 7–15 digits, for example `1000000000`.
   
   Rate limited to 10 requests per minute. Local/testing may return the OTP in `data.otp`; production may omit it. The response also includes `expires_in` and `resend_after`.

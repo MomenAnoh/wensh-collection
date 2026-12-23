@@ -28,4 +28,9 @@ settings:
   maxRedirects: 5
   forwardAuthorizationHeader: true
 
-docs: Send a one-time code to the driver's phone. Local/testing returns the fixed OTP in the response.
+docs: |-
+  Send a one-time code to the driver's phone. Local/testing returns the fixed OTP in the response.
+
+  Request body (JSON):
+  - `phone_code` (string, required): the country calling code, for example `+20`. Must be the `phone_code` of an active country from `GET /countries`.
+  - `phone` (string, required): the national phone number without the country code, 7–15 digits.

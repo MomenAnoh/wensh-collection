@@ -17,7 +17,8 @@ http:
     type: json
     data: |-
       {
-        "phone": "+201000000000",
+        "phone_code": "+20",
+        "phone": "1000000000",
         "code": "123456"
       }
   auth: inherit
@@ -56,7 +57,8 @@ examples:
         type: json
         data: |-
           {
-            "phone": "+201000000000",
+            "phone_code": "+20",
+            "phone": "1000000000",
             "code": "123456"
           }
     response:
@@ -92,7 +94,8 @@ examples:
               "expires_in": null,
               "user": {
                 "id": 1,
-                "phone": "+201000000000",
+                "phone_code": "+20",
+                "phone": "1000000000",
                 "phone_verified_at": "2026-10-30T11:55:55.000000Z",
                 "name": "Ahmed Mohamed",
                 "email": "ahmed@example.com",
@@ -110,7 +113,8 @@ docs: |-
   Verify the code sent to the user's phone. On success, returns `access_token`, `token_type`, `expires_in`, and the user object. The collection saves `data.access_token` as `user_token` for authenticated User API requests.
   
   Request body (JSON):
-  - `phone` (string, required): the same E.164 phone used to send the OTP.
+  - `phone_code` (string, required): the same country calling code used to send the OTP, for example `+20`.
+  - `phone` (string, required): the same national phone number used to send the OTP, for example `1000000000`.
   - `code` (string, required): exactly 6 digits.
   
   Rate limited to 10 requests per minute.
